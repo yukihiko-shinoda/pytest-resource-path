@@ -30,7 +30,7 @@ class AbsolutePathFactory:
         return self.create_by_path(path)
 
     def create_by_path(self, path: Path) -> Path:
-        """Creates absolute path to parh_target."""
+        """Create absolute path to path_target."""
         index = None
         index_tests = None
         string_path_tests = str(self.path_target)

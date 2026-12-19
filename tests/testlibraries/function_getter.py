@@ -25,7 +25,7 @@ class FunctionGetter:
 
     @staticmethod
     def get(file_name_pytest: str, testdir_structure: pytest.Testdir) -> MethodType | FunctionType:
-        """Gets function object."""
+        """Get function object."""
         modulecol = ModuleGetter.get(file_name_pytest, testdir_structure)
         (item,) = testdir_structure.genitems([modulecol])
         if isinstance(item, Function):

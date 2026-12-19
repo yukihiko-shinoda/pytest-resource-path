@@ -25,7 +25,7 @@ INI_KEY_DIRECTORY_NAME_TEST_RESOURCES = "resource-path.directory-name-test-resou
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:
-    """Adds options for pytest-resource-path."""
+    """Add options for pytest-resource-path."""
     parser.addini(
         INI_KEY_DIRECTORY_NAME_TESTS,
         "Directory name for tests",
@@ -51,7 +51,7 @@ def resource_path_root(request: pytest.FixtureRequest) -> Path:
 
 
 def create_path_to_resource_factory(request: pytest.FixtureRequest) -> PathToResourceFactory:
-    """Creates PathToResourceFactory."""
+    """Create PathToResourceFactory."""
     path_tests = Path(request.config.getini(INI_KEY_DIRECTORY_NAME_TESTS))
     path_test_resources = Path(request.config.getini(INI_KEY_DIRECTORY_NAME_TEST_RESOURCES))
     return PathToResourceFactory(path_tests, path_test_resources)
