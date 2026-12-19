@@ -12,7 +12,7 @@ jobs:
   call-workflow-test:
     uses: yukihiko-shinoda/reusable-workflow-invoke-lint-test/.github/workflows/workflow.yml@3f61529c7b2fb5fce50df526e0ce81b9cf3fdbca  # v1.3.1
     with:
-      support-python-versions: "[ '3.14', '3.13', '3.12', '3.11', '3.10', '3.9', '3.8' ]"
+      support-python-versions: "[ '3.15', '3.14', '3.13', '3.12', '3.11', '3.10', '3.9', '3.8' ]"
       is-supporting-python-3-7-in-linux: true
   call-workflow-lint:
     uses: yukihiko-shinoda/reusable-workflow-invoke-lint-lint/.github/workflows/workflow.yml@c687e684da81bf5ef696ec2331bace75196dead5  # v1.1.1
