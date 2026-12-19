@@ -43,7 +43,7 @@ def create_directory_structure(
     file_name: str,
     directory_name_tests: str = "tests",
 ) -> pytest.Testdir:
-    """Creates directory structure."""
+    """Create directory structure."""
     testdir.makepyfile(__init__="")
     testdir.mkpydir(directory_name_tests)
     testdir.mkpydir("test_package")

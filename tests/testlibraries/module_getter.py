@@ -15,7 +15,7 @@ class ModuleGetter:
 
     @staticmethod
     def get(file_name_pytest: str, testdir_structure: pytest.Testdir) -> pytest.Module:
-        """Gets module object."""
+        """Get module object."""
         path_to_python_file_string = "tests/test_package/" + file_name_pytest + ".py"
         path = pathlib.Path(path_to_python_file_string)
         # Reason: Pytest's issue

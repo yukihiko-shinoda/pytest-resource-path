@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [dependency-groups]
 dev = [
-    "bump-my-version",
-    "invokelint[basic]>=0.19.0",
-    "pyvelocity; python_version >= '3.9'",
+  "bump-my-version",
+  "invokelint[basic]>=0.19.0",
+  "pyvelocity; python_version >= '3.9'",
 ]
 
 [project]
@@ -26,33 +26,33 @@ maintainers = [
   {name = "Yukihiko Shinoda", email = "yuk.hik.future@gmail.com"}
 ]
 keywords = [
-    "pytest",
-    "test",
-    "fixture",
-    "resource",
-    "path",
-    "pathlib",
+  "pytest",
+  "test",
+  "fixture",
+  "resource",
+  "path",
+  "pathlib",
 ]
 classifiers=[
-    "Development Status :: 5 - Production/Stable",
-    "Framework :: Pytest",
-    "Intended Audience :: Developers",
-    "Natural Language :: English",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.7",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Programming Language :: Python :: 3.14",
-    "Programming Language :: Python :: 3.15",
-    "Topic :: Software Development :: Testing",
-    "Topic :: System :: Filesystems",
-    "Typing :: Typed",
+  "Development Status :: 5 - Production/Stable",
+  "Framework :: Pytest",
+  "Intended Audience :: Developers",
+  "Natural Language :: English",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.7",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Software Development :: Testing",
+  "Topic :: System :: Filesystems",
+  "Typing :: Typed",
 ]
 
 [project.entry-points.pytest11]
@@ -84,14 +84,14 @@ replace = '__version__ = "{new_version}"'
 
 [tool.coverage.report]
 exclude_also = [
-    # Assume `if TYPE_CHECKING: ... else: ...` block is covered · Issue #831 · nedbat/coveragepy
-    #   https://github.com/nedbat/coveragepy/issues/831#issuecomment-517778185
-    "if TYPE_CHECKING:",
-    # Pylint will detect instead:
-    # - abstract-method / W0223 - Pylint 2.17.0-dev0 documentation
-    #   https://pylint.readthedocs.io/en/latest/user_guide/messages/warning/abstract-method.html
-    "raise AssertionError",
-    "raise NotImplementedError",
+  # Assume `if TYPE_CHECKING: ... else: ...` block is covered · Issue #831 · nedbat/coveragepy
+  #   https://github.com/nedbat/coveragepy/issues/831#issuecomment-517778185
+  "if TYPE_CHECKING:",
+  # Pylint will detect instead:
+  # - abstract-method / W0223 - Pylint 2.17.0-dev0 documentation
+  #   https://pylint.readthedocs.io/en/latest/user_guide/messages/warning/abstract-method.html
+  "raise AssertionError",
+  "raise NotImplementedError",
 ]
 
 [tool.coverage.run]
@@ -102,15 +102,18 @@ recursive = true
 # For compatibility with Black
 # - How to Configure docformatter — docformatter 1.7.5 documentation
 #   https://docformatter.readthedocs.io/en/stable/configuration.html#a-note-on-options-to-control-styles
-pre_summary_space = true
+black = true
 wrap-descriptions = 119
 wrap-summaries = 119
 
 [tool.flake8]
-# For compatibility with Black:
+# Since B950 in flake8-bugbear detects lines that exceed max_line_length by more than 10%:
+# - PyCQA/flake8-bugbear: A plugin for Flake8 finding likely bugs and design problems in your program. Contains warnings that don't belong in pyflakes and pycodestyle.
+#   https://github.com/PyCQA/flake8-bugbear?tab=readme-ov-file#opinionated-warnings
+# This setting follows the Black documentation in case when we use flake8-bugbear:
 # - Using Black with other tools - Black 25.1.0 documentation
 #   https://black.readthedocs.io/en/stable/guides/using_black_with_other_tools.html#bugbear
-max_line_length = 108
+max_line_length = 109
 extend_ignore = [
   # For compatibility with Black:
   # - Using Black with other tools - Black 25.1.0 documentation
@@ -123,6 +126,14 @@ extend_ignore = [
   # Cohesion may be in experimental.
   "H601",
 ]
+extend_select = [
+  # Since opinionated warnings (B9) in flake8-bugbear, including B950, are disabled by default:
+  # - PyCQA/flake8-bugbear: A plugin for Flake8 finding likely bugs and design problems in your program. Contains warnings that don't belong in pyflakes and pycodestyle.
+  #   https://github.com/PyCQA/flake8-bugbear#how-to-enable-opinionated-warnings
+  "B9",
+]
+# To run Flake8 in the sandbox of Claude Code, which denies creating Unix sockets required by multiprocessing.
+jobs = 1
 statistics = true
 show_source = true
 exclude = [
@@ -134,8 +145,8 @@ strict = true
 
 [tool.pylint]
 disable = [
-    # We check line length by flake8-bugbear B950.
-    "line-too-long",
+  # We check line length by flake8-bugbear B950.
+  "line-too-long",
 ]
 
 [tool.pylint.basic]
@@ -155,7 +166,7 @@ log_cli = true
 log_cli_level = "DEBUG"
 log_format = "%(asctime)s %(process)d %(levelname)s %(name)s:%(filename)s:%(lineno)d %(message)s"
 markers = [
-    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+  "slow: marks tests as slow (deselect with '-m \"not slow\"')",
 ]
 
 [tool.ruff]
@@ -163,38 +174,40 @@ line-length = 119
 
 [tool.ruff.lint]
 external = [
-    "DUO",  # dlint
-    "H",    # Openstack/hacking
+  # Since these rules of flake8-bugbear are in preview in Ruff and don't run by default,
+  # prevent Ruff from removing the noqa markers required by Flake8:
+  "B043",  # Do not call `delattr` with a constant attribute value
+  "B901",  # Using `yield` and `return {value}` in a generator function can lead to confusing behavior
+  "B903",  # Class could be dataclass or namedtuple
+  "B909",  # Mutation to loop iterable `{name}` during iteration
+  # Since Ruff doesn't implement this rule:
+  "B950",  # Line too long
+  "DUO",   # dlint
+  "H",     # Openstack/hacking
 ]
-select = ["ALL"]
+select = [
+  "ALL",
+  # Since compatible with PEP257, we can check docstring style by Ruff and don't need to consider about docstring style separately:
+  # - Should the first line of a Python function docstring be in imperative mood? (ruff / pydocstyle D401)
+  #   https://zenn.dev/y_shinoda/articles/pydocstyle-d401
+  "D401",    # First line should be in imperative mood
+]
 ignore = [
-    # lint.pydocstyle
-    # Reason: Docstring may be missed since docstring-min-length is set.
-    "D101",    # Missing docstring in public class
-    "D102",    # Missing docstring in public method
-    "D103",    # Missing docstring in public function
-    "D105",    # Missing docstring in magic method
-    "D106",    # Missing docstring in public nested class
-    "D107",    # Missing docstring in __init__
-    # Reason: Google styleguide changes from `rather than imperative` to `or imperative` and PEP 257 says `prescribes as command`:
-    # - styleguide/pyguide.md at 3c5c895c68bfb108cd5d936937dc36e2dfbdbcc2 · google/styleguide
-    #   https://github.com/google/styleguide/blob/3c5c895c68bfb108cd5d936937dc36e2dfbdbcc2/pyguide.md?plain=1#L2072-L2077
-    # - Project import generated by Copybara. · google/styleguide@ec302b3
-    #   https://github.com/google/styleguide/commit/ec302b363edada1d696c476dcaf69f310755f823#diff-e1f2a5c0feebbf5a01e735ab87d79b4bec2e684f40a67d37d1b69ffa0397b60eL1985
-    # - PEP 257 – Docstring Conventions | peps.python.org
-    #   https://peps.python.org/pep-0257/#one-line-docstrings
-    "D401",    # First line should be in imperative mood
-    # Reason: First line may ends with function signature for expression.
-    "D402",    # First line should not be the function’s “signature”
-    # Reason: First line may ends with ":" for expression.
-    "D415",    # First line should end with a period, question mark, or exclamation point
-    # Reason: `Line too long` is checked by flake8-bugbear.
-    "E501",    # Line too long ({width} > {limit})
+  # lint.pydocstyle
+  # Reason: Docstring may be missed since docstring-min-length is set.
+  "D101",    # Missing docstring in public class
+  "D102",    # Missing docstring in public method
+  "D103",    # Missing docstring in public function
+  "D105",    # Missing docstring in magic method
+  "D106",    # Missing docstring in public nested class
+  "D107",    # Missing docstring in __init__
+  # Reason: `Line too long` is checked by flake8-bugbear.
+  "E501",    # Line too long ({width} > {limit})
 ]
 unfixable = [
-    # When fix `return a and b != ""` as `return a and b`, mypy will report warning:
-    #   error: Incompatible return value type (got "Union[Literal[False], str]", expected "bool")  [return-value]
-    "PLC1901",
+  # When fix `return a and b != ""` as `return a and b`, mypy will report warning:
+  #   error: Incompatible return value type (got "Union[Literal[False], str]", expected "bool")  [return-value]
+  "PLC1901",
 ]
 
 [tool.ruff.lint.isort]

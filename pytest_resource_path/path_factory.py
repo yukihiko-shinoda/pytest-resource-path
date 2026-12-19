@@ -22,13 +22,13 @@ class PathFactory:
 
     @classmethod
     def create_path_as_same_as_file_name(cls, item: MethodType | FunctionType) -> Path:
-        """Creates and returns path as same as file name."""
+        """Create and return path as same as file name."""
         path = Path(cls._create_string_absolute_path(item))
         return path.parent / path.stem
 
     @classmethod
     def create_absolute_path_by_function(cls, item: MethodType | FunctionType) -> Path:
-        """Creates absolute path."""
+        """Create absolute path."""
         return Path(cls._create_string_absolute_path(item)).resolve()
 
     @classmethod
