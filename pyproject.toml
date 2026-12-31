@@ -152,9 +152,6 @@ disable = [
 [tool.pylint.basic]
 docstring-min-length = "7"
 
-[tool.pylint.format]
-max-line-length = 119
-
 [tool.pylint.options]
 # Since this rule against single responsibility principle.
 # - python - Why does Pylint want two public methods per class? - Stack Overflow
